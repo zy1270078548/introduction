@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="张炀的个人主页。浏览微信小程序、Web 应用与桌面工具的项目截图。">
+  <meta name="description" content="张炀的开发作品和项目手记。从海淀的场馆地图到掌上的零件商城，再到网页游戏《星穹法阵》。">
   <title>张炀 · Zhang Yang — 个人主页</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="spells.js"></script>
+  <script defer src="main.js?v=2"></script>
 </head>
 <body id="home">
   <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -24,21 +24,32 @@
     <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9.1 9.1 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.6 4.6 6 6m12 12 1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
     <symbol id="underline" viewBox="0 0 120 12"><path fill="var(--accent)" stroke="none" d="M2 8Q39-3 114 3Q121 4 117 7Q65 4 4 12Q-1 12 2 8Z"/></symbol>
+    <g id="paw" fill="currentColor" stroke="none">
+      <ellipse cx="-3" cy="-6" rx="2.1" ry="3.1" transform="rotate(-7)"/>
+      <ellipse cx="3" cy="-6" rx="2.1" ry="3.1" transform="rotate(7)"/>
+      <ellipse cx="-6.6" cy="1" rx="2" ry="2.8" transform="rotate(22)"/>
+      <ellipse cx="6.6" cy="1" rx="2" ry="2.8" transform="rotate(-22)"/>
+      <path d="M0-2C3-2 7 3 6 6S1 7 0 7S-5 9-6 6S-3-2 0-2"/>
+    </g>
   </svg>
-  <header class="wrap">
-    <a class="logo" href="#home" aria-label="Zhang Yang"><svg aria-hidden="true"><use href="#logo"/></svg></a>
-    <nav>
-      <a href="#home" aria-current="location" data-en="Home">首页</a>
-      <a href="#work" data-en="Work">作品</a>
-      <a href="#about" data-en="About">关于我</a>
-    </nav>
-    <div class="preferences">
-      <button id="language" aria-label="Switch to English">EN</button>
-      <button id="theme" aria-label="切换到深色模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#home" aria-label="Zhang Yang"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+      <nav>
+        <a href="#home" aria-current="location" data-en="Home">首页</a>
+        <a href="#work" data-en="Work">作品</a>
+        <a href="#notes" data-en="Notes">手记</a>
+        <a href="#game" data-en="Game">游戏</a>
+        <a href="#about" data-en="About">关于</a>
+      </nav>
+      <div class="preferences">
+        <button id="language" aria-label="Switch to English">EN</button>
+        <button id="theme" aria-label="切换到深色模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+      </div>
     </div>
   </header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="name">
+  <main>
+    <section class="wrap hero" aria-labelledby="name">
       <div class="intro">
         <p class="hello"><span data-en="Hello, I’m">你好，我是张炀</span>
           <svg viewBox="0 0 38 36" aria-hidden="true"><path d="M5 18 9 3M16 23 30 10M22 32l13-3"/></svg>
@@ -52,11 +63,20 @@
       </div>
       <div class="studio">
         <img src="assets/studio.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        <button id="sky" aria-label="切换到夜晚"></button>
+        <svg class="steam" aria-hidden="true" viewBox="0 0 36 65"><path d="M11 64C27 44 0 38 12 22S28 7 16-5"/><path d="M25 68C39 53 19 46 24 33S44 15 26-4"/></svg>
         <button id="cat" aria-label="摸摸橘猫"><span aria-live="polite"></span></button>
+        <svg class="tracks" viewBox="0 0 170 76" aria-hidden="true">
+          <use href="#paw" transform="translate(12 59) rotate(76)" opacity=".12"/>
+          <use href="#paw" transform="translate(50 66) rotate(68)" opacity=".25"/>
+          <use href="#paw" transform="translate(77 40) rotate(53)" opacity=".46"/>
+          <use href="#paw" transform="translate(117 38) rotate(53)" opacity=".7"/>
+          <use href="#paw" transform="translate(141 11) rotate(32)"/>
+        </svg>
       </div>
     </section>
 
-    <section id="work" aria-labelledby="work-heading">
+    <section class="wrap" id="work" aria-labelledby="work-heading">
       <div class="section-head">
         <h2 id="work-heading"><span data-en="Selected work">精选作品</span><svg aria-hidden="true"><use href="#underline"/></svg></h2>
         <div class="filters" role="group" aria-label="作品分类">
@@ -68,14 +88,73 @@
       <div id="projects"></div>
     </section>
 
-    <section id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading"><span data-en="About me">关于我</span><svg aria-hidden="true"><use href="#underline"/></svg></h2>
+    <section class="wrap" id="notes" aria-labelledby="notes-heading">
+      <div class="notebook">
+        <h2 id="notes-heading"><span data-en="Project notes">项目手记</span><svg aria-hidden="true"><use href="#underline"/></svg></h2>
+        <div class="note">
+          <h3><button aria-expanded="true" aria-controls="map-note" data-pair="2,3" data-index="0">
+            <span data-en="A map or a list?">找场馆，用地图还是列表？</span>
+          </button></h3>
+          <p id="map-note" data-en="On the Haidian guide, I start with the map to see which museums I could visit together. Once I have a place in mind, a list makes names and distances easier to compare. Both views keep the switch right under my thumb.">想找两家顺路的博物馆，我会先看地图。已经知道馆名，翻列表看距离更快。海淀导览把这两种视图的切换放在了屏幕下方，拇指一点就能换。</p>
+        </div>
+        <div class="note">
+          <h3><button aria-expanded="false" aria-controls="walk-note" data-pair="2,3" data-index="1">
+            <span data-en="Which steps are mine?">一亿步里，有多少是我走的？</span>
+          </button></h3>
+          <p id="walk-note" hidden data-en="A hundred million steps is hard to picture. The walking challenge puts your contribution just below the group total. Your weekly chart answers a smaller question. Did you get out more today than yesterday?">一亿步太远，今天多走五百步却很具体。「万人亿步」把我的步数放在活动总数下方。再翻到个人页，就能从一周的柱状图里看出哪天走得最多。</p>
+        </div>
+        <div class="note">
+          <h3><button aria-expanded="false" aria-controls="parts-note" data-pair="3,4" data-index="2">
+            <span data-en="Same name, different part">名字差不多，零件怎么选？</span>
+          </button></h3>
+          <p id="parts-note" hidden data-en="Two oil filters can look identical on a small screen. In the parts store, each result pairs the product name with a part number. Opening the right one shows stock by branch.">手机上两只机油滤清器看着差不多，买错一个就装不上。商城的搜索结果把零件号紧挨着品名放，核对型号后，点进去就能按分公司查库存。</p>
+        </div>
+      </div>
+      <div class="comparison">
+        <button aria-haspopup="dialog"><img src="assets/covers/haidian-2.webp" alt="" loading="lazy"><span>场馆地图</span></button>
+        <svg viewBox="0 0 84 48" aria-hidden="true"><path d="M4 35Q33 1 77 21M62 5Q71 12 78 22L54 26"/></svg>
+        <button aria-haspopup="dialog"><img src="assets/covers/haidian-3.webp" alt="" loading="lazy"><span>场馆列表</span></button>
+      </div>
+    </section>
+
+    <section id="game" aria-labelledby="game-heading">
+      <div class="rooftop">
+        <img loading="lazy" src="assets/roof.webp" width="1774" height="887" alt="">
+        <canvas id="spell" width="640" height="640" aria-hidden="true"></canvas>
+      </div>
+      <div class="wrap">
+        <div class="game-copy">
+          <h2 id="game-heading" data-en="Astral Ward">星穹法阵</h2>
+          <p data-en="A browser game I made after hours. Your mage attacks automatically. Pick one of three upgrades at each level to defend the wall.">我在业余时间做的网页塔防游戏。法师自动出招，每次升级三选一，由你决定怎么守住城墙。</p>
+          <p class="spell-hint" data-en="Try a spell fusion with Fireball">点一下，试试火球术的两种融合</p>
+          <div class="spells">
+            <button data-spell="storm" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M5 16h8a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+              <span data-en="+ Tornado">+ 龙卷风</span>
+            </button>
+            <button data-spell="wheel" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="7" cy="15" rx="5" ry="6"/><path d="M4.7 9.7 14.5 3.5C19 1 25 10 20 14L10 20M14 11l6-4M5.7 14c1-2 3.5.3 2.2 2"/></svg>
+              <span data-en="+ Rolling Log">+ 滚木</span>
+            </button>
+          </div>
+          <div id="fusion" role="status"></div>
+          <a class="button" href="https://zy1270078548.github.io/bullseye/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5a2.5 2.5 0 0 1-4 2l-3-3H9l-3 3a2.5 2.5 0 0 1-4-2l1-5q1-6 5-6Z"/><path d="M6 11h4M8 9v4m7-1h.1M18 10h.1"/></svg>
+            <span data-en="Play the game">进入游戏</span><svg class="external" aria-hidden="true"><use href="#diagonal"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="about" aria-labelledby="about-heading">
+      <img src="assets/cat.webp" loading="lazy" width="960" height="640" alt="">
       <div class="about-text">
-        <p data-en="I’m Zhang Yang, a developer. I like starting with a specific question. Planning a museum visit, how do you find a route that fits your day? With just a part number, how many taps does it take to check stock?">我是张炀，一名开发者。做项目时，我喜欢从具体的问题开始。想去逛博物馆，怎么在地图上挑一条顺路的路线？手里只有一个零件号，几步能查到库存？</p>
-        <p data-en="I also build games for the browser. You can play one here.">工作之余，我还做了一款网页小游戏，打开就能玩。</p>
-        <a class="game" href="https://zy1270078548.github.io/bullseye/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5a2.5 2.5 0 0 1-4 2l-3-3H9l-3 3a2.5 2.5 0 0 1-4-2l1-5q1-6 5-6Z"/><path d="M6 11h4M8 9v4m7-1h.1M18 10h.1"/></svg>
-          <span data-en="Play 星穹法阵">试玩《星穹法阵》</span><svg class="external" aria-hidden="true"><use href="#diagonal"/></svg>
+        <h2 id="about-heading"><span data-en="About me">关于我</span><svg aria-hidden="true"><use href="#underline"/></svg></h2>
+        <p data-en="I’m Zhang Yang. When I’m building an app, I’m usually trying to save someone a tap. When I make a game, I find myself trying to earn one more.">我是张炀。写应用的时候，我总在想，能不能让人少点一下？轮到做游戏，又开始琢磨，怎么让人愿意多玩一局。</p>
+        <p data-en="The orange cat has been keeping me company all the way down this page. Now it’s got the keyboard.">至于那只从页首一路跟下来的橘猫，趁我不在，已经接管了键盘。</p>
+        <a class="profile-link" href="https://github.com/zy1270078548" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#github"/></svg>
+          <span data-en="Find me on GitHub">在 GitHub 上找到我</span><svg class="external" aria-hidden="true"><use href="#diagonal"/></svg>
         </a>
       </div>
     </section>

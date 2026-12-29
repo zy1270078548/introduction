@@ -46,7 +46,12 @@ const grid = document.querySelector('#projects')
 const filters = document.querySelectorAll('.filters button')
 const nav = document.querySelectorAll('nav a')
 const header = document.querySelector('header')
-const work = document.querySelector('#work')
+const sections = document.querySelectorAll('main section[id]')
+const sky = document.querySelector('#sky')
+const notes = document.querySelectorAll('.note button')
+const samples = document.querySelectorAll('.comparison button')
+const spells = document.querySelectorAll('.spells button')
+const fusion = document.querySelector('#fusion')
 const dialog = document.querySelector('dialog')
 const stage = dialog.querySelector('.stage')
 const shot = dialog.querySelector('#shot')
@@ -87,13 +92,60 @@ for (const button of filters) {
 function setTheme(dark) {
   root.dataset.theme = dark ? 'dark' : 'light'
   document.querySelector('.studio img').src = dark ? 'assets/night.webp' : 'assets/studio.webp'
+  document.querySelector('#about img').src = dark ? 'assets/cat-night.webp' : 'assets/cat.webp'
   theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon')
   theme.ariaLabel = dark ? (en ? 'Light mode' : '切换到浅色模式') : (en ? 'Dark mode' : '切换到深色模式')
+  sky.ariaLabel = sky.title = dark ? (en ? 'Daytime' : '切换到白天') : (en ? 'Nighttime' : '切换到夜晚')
 }
 
-theme.onclick = () => {
-  setTheme(root.dataset.theme !== 'dark')
-  localStorage.setItem('theme', root.dataset.theme)
+sky.onclick = theme.onclick = event => {
+  const change = () => {
+    setTheme(root.dataset.theme !== 'dark')
+    localStorage.setItem('theme', root.dataset.theme)
+  }
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
+  const { x, y, width, height } = event.currentTarget.getBoundingClientRect()
+  root.style.setProperty('--switch-origin', `${x + width / 2}px ${y + height / 2}px`)
+  document.startViewTransition(() => {
+    change()
+    return document.querySelector('.studio img').decode()
+  })
+}
+
+function selectNote(selected) {
+  for (const button of notes) {
+    button.setAttribute('aria-expanded', button === selected)
+    button.setAttribute('aria-disabled', button === selected)
+    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected
+  }
+  const entry = projects[selected.dataset.index]
+  selected.dataset.pair.split(',').forEach((number, index) => {
+    const button = samples[index]
+    button.querySelector('img').src = `assets/covers/${entry.id}-${number}.webp`
+    button.querySelector('span').textContent = entry.screens[number - 1][+en]
+    button.onclick = () => openGallery(entry, number - 1)
+  })
+}
+
+for (const button of notes) {
+  button.onclick = () => {
+    if (button.getAttribute('aria-expanded') === 'false') selectNote(button)
+  }
+}
+
+function describeSpell(kind) {
+  const storm = kind === 'storm'
+  fusion.textContent = storm
+    ? (en ? 'Fireball + Tornado → Firestorm' : '火球术 + 龙卷风 → 烈焰风暴')
+    : (en ? 'Fireball + Rolling Log → Flame Chariot' : '火球术 + 滚木 → 烈焰战车')
+}
+
+for (const button of spells) {
+  button.onclick = () => {
+    for (const option of spells) option.setAttribute('aria-pressed', option === button)
+    describeSpell(button.dataset.spell)
+    castSpell(button.dataset.spell)
+  }
 }
 
 function renderLanguage() {
@@ -110,6 +162,9 @@ function renderLanguage() {
   prev.ariaLabel = en ? 'Previous image' : '上一张'
   next.ariaLabel = en ? 'Next image' : '下一张'
   closeButton.ariaLabel = en ? 'Close' : '关闭'
+  selectNote(document.querySelector('.note [aria-expanded=true]'))
+  const activeSpell = document.querySelector('.spells [aria-pressed=true]')
+  if (activeSpell) describeSpell(activeSpell.dataset.spell)
   setTheme(localStorage.getItem('theme') === 'dark')
   renderProjects()
 }
@@ -123,20 +178,36 @@ renderLanguage()
 
 function updateNav() {
   const bottom = window.scrollY + innerHeight >= root.scrollHeight - 2
-  const viewingWork = work.getBoundingClientRect().top < Math.max(120, innerHeight * 0.35)
+  let active = '#home'
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= Math.max(120, innerHeight * .35)) active = '#' + section.id
+  }
+  if (bottom) {
+    // A tall screen can fit both the game and the entire closing section.
+    const target = document.querySelector('main section:target')
+    active = target && target.getBoundingClientRect().top >= header.offsetHeight - 3 ? location.hash : '#about'
+  }
   header.classList.toggle('scrolled', window.scrollY > 10)
-  const active = bottom ? '#about' : viewingWork ? '#work' : '#home'
   for (const link of nav) {
     if (link.hash === active && !link.ariaCurrent) link.ariaCurrent = 'location'
     if (link.hash !== active && link.ariaCurrent) link.removeAttribute('aria-current')
   }
 }
 window.addEventListener('scroll', updateNav)
+window.addEventListener('hashchange', updateNav)
+window.addEventListener('resize', updateNav)
 updateNav()
 
+let meow = 0
 cat.onclick = () => {
+  const meows = [
+    ['喵～', 'Meow!'],
+    root.dataset.theme === 'dark' ? ['戳一下月亮！', 'Tap the moon!'] : ['戳一下太阳！', 'Tap the sun!'],
+    ['屋顶见！', 'See you on the roof!']
+  ]
   const bubble = cat.querySelector('span')
-  bubble.textContent = en ? 'Meow!' : '喵～'
+  bubble.textContent = meows[meow][+en]
+  meow = (meow + 1) % meows.length
   bubble.getAnimations().forEach(animation => animation.cancel())
   bubble.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, offset: .12 },
     { opacity: 1, offset: .8 }, { opacity: 0, transform: 'translateY(-6px)' }], 1700)
@@ -164,16 +235,18 @@ function showSlide(index) {
   document.querySelector('#counter').textContent = count > 1 ? ` ${slide + 1} / ${count}` : ''
 }
 
-grid.onclick = event => {
-  const item = event.target.closest('.project')
-  if (!item) return
-  project = projects[item.dataset.index]
+function openGallery(entry, index) {
+  project = entry
   document.querySelector('#project-title').textContent = project.name[+en]
   prev.hidden = next.hidden = project.screens.length < 2
   stage.classList.toggle('portrait', project.type === 'mobile')
-  showSlide(0)
+  showSlide(index)
   dialog.showModal()
   closeButton.focus()
+}
+grid.onclick = event => {
+  const item = event.target.closest('.project')
+  if (item) openGallery(projects[item.dataset.index], 0)
 }
 closeButton.onclick = () => dialog.close()
 prev.onclick = () => showSlide(slide - 1)
