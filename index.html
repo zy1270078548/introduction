@@ -1,14 +1,105 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/introduction/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
-    <script type="module" crossorigin src="/introduction/assets/index-ezluIMG1.js"></script>
-    <link rel="stylesheet" crossorigin href="/introduction/assets/index-ndiOOZG1.css">
-  </head>
-  <body>
-    <div id="app"></div>
-  </body>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="张炀的个人主页。浏览微信小程序、Web 应用与桌面工具的项目截图。">
+  <title>张炀 · Zhang Yang — 个人主页</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body id="home">
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo" viewBox="0 0 60 34">
+      <path fill="currentColor" stroke="none" d="M7 2h29l4.3 10.6L50 2h9.4L43.2 20l-3.4 12h-9l4-13.8-5.1-12.1L12.8 24.5h15.4L26 32H0l1.6-6.2 15.6-16.3H5z"/>
+      <circle cx="51" cy="27.7" r="4.5" stroke="none" fill="var(--accent)"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.18c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.05-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.03 1.78 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.3-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.3-.52-1.48.11-3.09 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.8 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.09a4.5 4.5 0 0 1 1.19 3.13c0 4.46-2.72 5.44-5.31 5.73.41.36.79 1.07.79 2.16v3.21c0 .31.2.68.8.57A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9.1 9.1 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.6 4.6 6 6m12 12 1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="underline" viewBox="0 0 120 12"><path fill="var(--accent)" stroke="none" d="M2 8Q39-3 114 3Q121 4 117 7Q65 4 4 12Q-1 12 2 8Z"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="logo" href="#home" aria-label="Zhang Yang"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav>
+      <a href="#home" aria-current="location" data-en="Home">首页</a>
+      <a href="#work" data-en="Work">作品</a>
+      <a href="#about" data-en="About">关于我</a>
+    </nav>
+    <div class="preferences">
+      <button id="language" aria-label="Switch to English">EN</button>
+      <button id="theme" aria-label="切换到深色模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="hello"><span data-en="Hello, I’m">你好，我是张炀</span>
+          <svg viewBox="0 0 38 36" aria-hidden="true"><path d="M5 18 9 3M16 23 30 10M22 32l13-3"/></svg>
+        </p>
+        <h1 id="name">Zhang Yang</h1>
+        <p class="bio" data-en="I build web apps and WeChat Mini Programs, and make games on the side.">专注于 Web 和小程序开发，偶尔也做点小游戏。</p>
+        <div class="actions">
+          <a class="button primary" href="#work"><span data-en="View work">查看作品</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button" href="https://github.com/zy1270078548" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+      <div class="studio">
+        <img src="assets/studio.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        <button id="cat" aria-label="摸摸橘猫"><span aria-live="polite"></span></button>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-heading">
+      <div class="section-head">
+        <h2 id="work-heading"><span data-en="Selected work">精选作品</span><svg aria-hidden="true"><use href="#underline"/></svg></h2>
+        <div class="filters" role="group" aria-label="作品分类">
+          <button data-filter="all" aria-pressed="true" data-en="All">全部</button>
+          <button data-filter="mobile" aria-pressed="false" data-en="Mobile">移动端</button>
+          <button data-filter="desktop" aria-pressed="false" data-en="Desktop">桌面端</button>
+        </div>
+      </div>
+      <div id="projects"></div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading"><span data-en="About me">关于我</span><svg aria-hidden="true"><use href="#underline"/></svg></h2>
+      <div class="about-text">
+        <p data-en="I’m Zhang Yang, a developer. I like starting with a specific question. Planning a museum visit, how do you find a route that fits your day? With just a part number, how many taps does it take to check stock?">我是张炀，一名开发者。做项目时，我喜欢从具体的问题开始。想去逛博物馆，怎么在地图上挑一条顺路的路线？手里只有一个零件号，几步能查到库存？</p>
+        <p data-en="I also build games for the browser. You can play one here.">工作之余，我还做了一款网页小游戏，打开就能玩。</p>
+        <a class="game" href="https://zy1270078548.github.io/bullseye/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5a2.5 2.5 0 0 1-4 2l-3-3H9l-3 3a2.5 2.5 0 0 1-4-2l1-5q1-6 5-6Z"/><path d="M6 11h4M8 9v4m7-1h.1M18 10h.1"/></svg>
+          <span data-en="Play 星穹法阵">试玩《星穹法阵》</span><svg class="external" aria-hidden="true"><use href="#diagonal"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Zhang Yang</span>
+    <a href="https://github.com/zy1270078548" target="_blank" rel="noopener">GitHub<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <a href="#home"><span data-en="Back to top">回到顶部</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog aria-labelledby="project-title">
+    <div class="viewer-top">
+      <h3 id="project-title"></h3>
+      <button id="zoom" aria-label="放大截图" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7"/><path class="plus" d="M10.5 7v7"/></svg>
+      </button>
+      <button id="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="stage" tabindex="-1"><img id="shot" alt=""></div>
+    <div class="controls">
+      <button id="prev" aria-label="上一张"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div aria-live="polite" aria-atomic="true"><span id="caption"></span><span id="counter"></span></div>
+      <button id="next" aria-label="下一张"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
 </html>
